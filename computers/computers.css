@@ -1,0 +1,188 @@
+.computers-list {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.computers-machine {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.computers-icon {
+  width: 100%;
+  margin-block-start: var(--space-1);
+  color: var(--accent);
+}
+
+.computers-machine[data-offline="true"] > .computers-icon {
+  color: var(--fg-2);
+}
+
+.computers-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+.computers-name {
+  color: var(--fg-1);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.computers-score {
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  white-space: nowrap;
+}
+
+.computers-cores,
+.computers-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.computers-chip {
+  color: var(--fg-3);
+  margin-inline-end: 14px;
+}
+
+.computers-count,
+.computers-value {
+  white-space: nowrap;
+}
+
+.computers-cores,
+.computers-status {
+  color: var(--fg-2);
+}
+
+.computers-status {
+  font-size: var(--text-sm);
+}
+
+.computers-metrics {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  column-gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+}
+
+.computers-metrics dd {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  margin: 0;
+}
+
+.computers-track {
+  height: 3px;
+  background: var(--line-1);
+  border-radius: var(--radius-pill);
+}
+
+.computers-track > span {
+  display: block;
+  height: 100%;
+  background: var(--fg-2);
+  border-radius: inherit;
+}
+
+.computers-value {
+  grid-column: 2;
+  text-align: end;
+  color: var(--fg-1);
+}
+
+/* The app's own amber sits too close to its red in a line this thin, so warm is a clearer yellow. */
+.computers {
+  --computers-warm: #f2d24a;
+  --computers-hot: var(--danger);
+}
+
+[data-theme="light"] .computers {
+  --computers-warm: #a88400;
+}
+
+/* Its end margin holds the half of the dot that passes the end of the line. */
+.computers-trend {
+  position: relative;
+  display: block;
+  height: 26px;
+  margin-block: var(--space-1) 2px;
+  margin-inline-end: 3px;
+}
+
+.computers-trend > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.computers-trend path {
+  stroke: var(--fg-2);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.computers-trend path[data-level="warm"] {
+  stroke: var(--computers-warm);
+}
+
+.computers-trend path[data-level="hot"] {
+  stroke: var(--computers-hot);
+}
+
+.computers-trend path.computers-trend-limit {
+  stroke: var(--line-1);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.computers-trend > i {
+  position: absolute;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  margin-block-start: -3px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.computers-trend > i[data-level="warm"] {
+  background: var(--computers-warm);
+}
+
+.computers-trend > i[data-level="hot"] {
+  background: var(--computers-hot);
+}
+
+/* The longer word takes its extra width from the trend, not from the bars above. */
+.computers-metrics dd[data-unread="true"] > .computers-trend {
+  margin-inline-end: 27px;
+}
+
+.computers-metrics dd[data-unread="true"] > .computers-value {
+  margin-inline-start: -24px;
+}
+
+.computers-level {
+  display: block;
+  color: var(--fg-2);
+  line-height: 1.1;
+}

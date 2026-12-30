@@ -1,0 +1,16 @@
+{
+  "api": 2,
+  "title": "Intelligence quota",
+  "placement": {
+    "x": "left",
+    "y": "top"
+  },
+  "order": 0,
+  "size": "content",
+  "reads": [
+    "quota.snapshot"
+  ],
+  "sql": [
+    "v_quota_windows_v1"
+  ]
+}

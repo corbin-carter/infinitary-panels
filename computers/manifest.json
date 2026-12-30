@@ -1,0 +1,13 @@
+{
+  "api": 2,
+  "title": "Computers",
+  "placement": {
+    "x": "left",
+    "y": "top"
+  },
+  "order": 50,
+  "size": "content",
+  "reads": [
+    "computers.resources"
+  ]
+}
